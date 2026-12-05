@@ -95,6 +95,8 @@ asteroids/
 ├── model.py
 ├── settings.py
 ├── view.py
+├── assets/
+│   └── nebula.jpg
 ├── screenshots/
 │   ├── game.png
 │   └── menu.png
@@ -107,6 +109,17 @@ asteroids/
 - `settings.py` объединяет параметры игры с комментариями о назначении и единицах измерения.
 
 Модель и отрисовка находятся в отдельных модулях, поэтому правила игры можно проверять без открытия окна. Параметры движения и частоту появления объектов можно менять в одном файле.
+
+### Графика
+
+Фон туманности `assets/nebula.jpg` создан встроенным ImageGen. Спрайты корабля и астероидов, движущийся фоновый слой и кадры взрывов строятся в `view.py`.
+
+<details>
+<summary>Промпт для фона</summary>
+
+> Generate an original 4:3 landscape raster background plate for a 2D retro Python space arcade. Full-bleed deep space with several distinct swirls and fine wisps of rust-red, burnt copper, wine-magenta and indigo nebula dust broken up by broad patches of near-black space. Hundreds of tiny crisp stars in varied warm and cool colors, a handful of modest glows, one distinct icy cyan-white bright star left of center with restrained diffraction rays. A nostalgic 2000s cosmic arcade aesthetic, rich contrasts and detail but dark enough to show silver rotating rocks and white game sprites in the foreground. Varied nebula detail across the entire field. Landscape 4:3 framing. Entire image must be only the distant space backdrop, no asteroids, spacecraft, explosions, planets, interface, lettering, frames, or marks.
+
+</details>
 
 ## Пример использования
 
