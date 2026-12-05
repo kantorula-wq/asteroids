@@ -13,7 +13,7 @@
 
 - Заставка запускает раунд по щелчку внутри её прямоугольника. В начале у игрока три жизни и ноль очков.
 - Корабль поворачивает, ускоряется и выпускает ракеты из носа. При включении двигателя меняется его изображение, после выключения корабль постепенно останавливается.
-- Астероиды появляются через равные интервалы в случайных местах, движутся и вращаются с разными скоростями. При встрече они свободно проходят друг через друга.
+- Астероиды появляются в случайных местах через равные интервалы, пока на поле меньше 16 астероидов. Они движутся и вращаются с разными скоростями и свободно проходят друг через друга.
 - Ракета исчезает по истечении времени полёта или при попадании. Уничтоженный астероид даёт одно очко и взрывается.
 - При столкновении с астероидом теряется жизнь, корабль возвращается в центр без скорости, а астероид взрывается. Если перед столкновением оставалось ноль жизней, игра заканчивается и заставка возвращается с результатом раунда.
 - Поверх неподвижного звёздного поля движется полупрозрачный слой астероидов. Анимация взрыва воспроизводится по кадрам из тайлового листа.
@@ -33,7 +33,6 @@
 - Python 3.10–3.14.
 - Windows, macOS или Linux с графическим окружением.
 - `pygame-ce==2.5.8` из `requirements.txt`. Библиотека импортируется как `pygame`.
-- Шрифты и спрайты загружаются из комплекта pygame-ce или создаются программно.
 
 ## Установка и запуск
 
@@ -113,13 +112,6 @@ asteroids/
 ### Графика
 
 Фон туманности `assets/nebula.jpg` создан встроенным ImageGen. Спрайты корабля и астероидов, движущийся фоновый слой и кадры взрывов строятся в `view.py`.
-
-<details>
-<summary>Промпт для фона</summary>
-
-> Generate an original 4:3 landscape raster background plate for a 2D retro Python space arcade. Full-bleed deep space with several distinct swirls and fine wisps of rust-red, burnt copper, wine-magenta and indigo nebula dust broken up by broad patches of near-black space. Hundreds of tiny crisp stars in varied warm and cool colors, a handful of modest glows, one distinct icy cyan-white bright star left of center with restrained diffraction rays. A nostalgic 2000s cosmic arcade aesthetic, rich contrasts and detail but dark enough to show silver rotating rocks and white game sprites in the foreground. Varied nebula detail across the entire field. Landscape 4:3 framing. Entire image must be only the distant space backdrop, no asteroids, spacecraft, explosions, planets, interface, lettering, frames, or marks.
-
-</details>
 
 ## Пример использования
 

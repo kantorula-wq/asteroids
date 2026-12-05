@@ -152,10 +152,11 @@ class Game:
         for rocket in self.rockets:
             rocket.move(min(dt, rocket.remaining))
             rocket.remaining -= dt
+        # Учитываем попадания на последнем отрезке полёта до удаления ракет.
+        self._hit_asteroids()
         self.rockets = [rocket for rocket in self.rockets
                         if rocket.remaining > 0]
 
-        self._hit_asteroids()
         self._hit_ship(ship)
         if self.ship is None:
             return
