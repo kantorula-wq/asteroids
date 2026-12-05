@@ -136,7 +136,7 @@ def _explosion_sheet() -> pg.Surface:
 
 
 class View:
-    """Отрисовывайте игру и предоставляйте границы заставки приложению."""
+    """Отрисовка игрового поля, интерфейса и заставки."""
 
     def __init__(self, screen: pg.Surface) -> None:
         """Подготовьте поверхности и шрифты после создания окна."""
@@ -159,6 +159,7 @@ class View:
         self.bursts = [sheet.subsurface((index * tile, 0, tile, tile))
                        for index in range(cfg.EXPLOSION_FRAMES)]
         self.font = pg.font.Font(None, 21)
+        self.hint = pg.font.Font(None, 19)
         self.label = pg.font.Font(None, 24)
         self.number = pg.font.Font(None, 35)
         self.title = pg.font.Font(None, 76)
@@ -209,8 +210,11 @@ class View:
 
     def _hud(self, game: Game) -> None:
         """Покажите число жизней и очки на контрастных подложках."""
-        for x, label, value in ((24, "ЖИЗНИ", game.lives),
-                                 (cfg.WIDTH - 170, "ОЧКИ", game.score)):
+        counters = (
+            (24, "ЖИЗНИ", game.lives),
+            (cfg.WIDTH - 170, "ОЧКИ", game.score),
+        )
+        for x, label, value in counters:
             rect = pg.Rect(x, 20, 146, 44)
             pg.draw.rect(self.screen, INK, rect, border_radius=8)
             pg.draw.rect(self.screen, LINE, rect, 1, border_radius=8)
@@ -227,11 +231,11 @@ class View:
         pg.draw.rect(self.screen, INK, rect, border_radius=16)
         border = CYAN if hover else LINE
         pg.draw.rect(self.screen, border, rect, 1, border_radius=16)
-        state = "РАУНД ЗАВЕРШЁН" if finished else "КОСМИЧЕСКАЯ АРКАДА"
-        subtitle = self.font.render(state, True, AMBER if finished else CYAN)
+        if finished:
+            subtitle = self.font.render("РАУНД ЗАВЕРШЁН", True, AMBER)
+            self.screen.blit(subtitle, subtitle.get_rect(
+                center=(rect.centerx, rect.top + 44)))
         title = self.title.render("Астероиды", True, WHITE)
-        self.screen.blit(subtitle, subtitle.get_rect(
-            center=(rect.centerx, rect.top + 44)))
         self.screen.blit(title, title.get_rect(
             center=(rect.centerx, rect.top + 100)))
 
@@ -245,8 +249,9 @@ class View:
         )
         self.screen.blit(text, text.get_rect(center=action.center))
 
-        keys = self.font.render(
-            "← →  Поворот     ↑  Тяга     Пробел  Огонь", True, MUTED
+        keys = self.hint.render(
+            "Влево / вправо — поворот   Вверх — тяга   Пробел — огонь",
+            True, MUTED,
         )
         self.screen.blit(keys, keys.get_rect(
             center=(rect.centerx, rect.bottom - 34)))
